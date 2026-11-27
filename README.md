@@ -2,6 +2,14 @@
 
 Responsive React and Express application for Anganwadi center operations. The worker dashboard follows the supplied mobile reference. Attendance and child growth measurements in the dashboard save through the API; other modules expose their REST endpoints for the next UI screens.
 
+## Project structure
+
+- `frontend/` contains the React app, static assets, and Vite configuration.
+- `backend/server/` contains the Express API and authentication logic.
+- `database/` contains the Mongoose models and sample data seeder.
+- `api/` contains the Vercel API function entry point.
+- `package.json` at the project root provides the shared install and run commands.
+
 ## Requirements
 
 - Node.js 20 or newer
@@ -31,7 +39,7 @@ Redeploy after setting the variables. Check `/api/health` on the deployed domain
 
 Run `npm run seed` to add 10 sample schools, 1,700 children, 154 Anganwadi workers, 20 supervisors, and example attendance, meal, growth, and upcoming activity records. The seeder does not overwrite existing records and skips repeat runs after the sample schools have been created.
 
-Sample worker accounts use the password `SamplePass123!`; for example, `sample.worker.1.1@anganwadi.demo`. The administrator demo sign-in is `administration` / `administration123`.
+Sample worker accounts use the password `SamplePass123!`; school sign-in requires selecting the school and entering the account password, without an email field. The administrator demo sign-in is `administration` / `123`.
 
 ## Create the first administrator
 

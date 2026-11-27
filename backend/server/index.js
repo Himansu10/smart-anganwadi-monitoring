@@ -20,7 +20,7 @@ import {
   CalendarEvent,
   Fund,
   AcademicProgress,
-} from "./models.js";
+} from "../../database/models.js";
 
 const app = express();
 
@@ -824,25 +824,13 @@ app.post(
           .status(401)
           .json({ message: "Select a valid school to sign in." });
 
-      const identity = String(email || "").trim().toLowerCase();
-      user = await User.findOne({
+      const schoolUsers = await User.find({
         centers: center._id,
         role: { $in: ["worker", "supervisor"] },
         active: true,
-        ...(identity ? { email: identity } : {}),
       }).select("+passwordHash");
 
-      if (identity && !user)
-        return res
-          .status(401)
-          .json({ message: "Email or password is incorrect for this school." });
-
-      if (!identity && password !== "123")
-        return res.status(401).json({
-          message: "Enter your email and password to sign in to this school.",
-        });
-
-      if (!user) {
+      if (schoolUsers.length === 0 && password === "123") {
         user = await User.create({
           name: center.name,
           email: `school-${center.centerId}@anganwadi.local`,
@@ -850,12 +838,25 @@ app.post(
           centers: [center._id],
           passwordHash: await bcrypt.hash(center.name, 12),
         });
+      } else {
+        user = schoolUsers.find(
+          (candidate) => password === "123" && !candidate.passwordUpdatedAt,
+        );
+
+        if (!user) {
+          for (const candidate of schoolUsers) {
+            if (await bcrypt.compare(password || "", candidate.passwordHash)) {
+              user = candidate;
+              break;
+            }
+          }
+        }
       }
 
-      if (!identity && user.passwordUpdatedAt)
-        return res.status(401).json({
-          message: "Enter your email and new password to sign in to this school.",
-        });
+      if (!user)
+        return res
+          .status(401)
+          .json({ message: "School or password is incorrect." });
     } else {
       const identity = String(username || email || "").trim();
 
@@ -892,7 +893,6 @@ app.post(
     const demoSchool =
       !!centerId &&
       user &&
-      !email &&
       password === "123" &&
       !user.passwordUpdatedAt;
 

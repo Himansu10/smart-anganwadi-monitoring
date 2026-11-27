@@ -24,7 +24,7 @@ echo   Backend:  http://localhost:5000
 echo   Health:   http://localhost:5000/api/health
 echo.
 echo   Default Admin Login: username="administration"  password="123"
-echo   School Login: Select school from dropdown, password="123"
+echo   School Login: Select school and enter your password
 echo.
 echo Press Ctrl+C to stop all servers.
 echo ============================================================

@@ -4,11 +4,11 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "server": "node server/index.js",
-    "seed": "node server/seed.js",
-    "build": "vite build",
-    "preview": "vite preview",
+    "dev": "vite --config frontend/vite.config.js",
+    "server": "node backend/server/index.js",
+    "seed": "node database/seed.js",
+    "build": "vite --config frontend/vite.config.js build",
+    "preview": "vite --config frontend/vite.config.js preview",
     "start:local": "concurrently --kill-others-on-fail --prefix-colors \"bgBlue.bold,bgGreen.bold\" --names \"SERVER,CLIENT\" \"npm run server\" \"npm run dev\""
   },
   "dependencies": {
